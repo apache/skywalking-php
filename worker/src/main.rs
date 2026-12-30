@@ -149,6 +149,8 @@ fn main() -> anyhow::Result<()> {
     rt.block_on(start_worker(WorkerConfiguration {
         socket_file_path: args.socket_file_path,
         heart_beat: None,
+        // PHM samples the parent process, which isn't PHP here.
+        phm: None,
         reporter_config: args.reporter.into(),
     }))?;
 

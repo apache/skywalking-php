@@ -151,6 +151,12 @@ jobs:
         run: |
           cargo build --release --workspace ${{ matrix.flag.cargo_features }}
 
+      # The workspace build skips this binary, because of its required features.
+      - name: Cargo build standalone worker
+        if: matrix.flag.cargo_features != ''
+        run: |
+          cargo build --release -p skywalking-php-worker --bin skywalking-php-worker --all-features
+
       - name: Composer install
         run: composer install --working-dir=tests/php
 
@@ -210,7 +216,7 @@ jobs:
       - name: Cargo test
         if: steps.cargo-test-step.outcome != 'success'
         run: |
-          cargo test --release --workspace
+          cargo test --release --workspace ${{ matrix.flag.cargo_features }}
 
       - name: View logs
         if: always()
